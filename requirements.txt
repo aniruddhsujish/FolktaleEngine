@@ -1,0 +1,20 @@
+# Phase 0 — setup & quality gate
+requests>=2.31.0          # Sarvam Bulbul REST calls
+python-dotenv>=1.0.0      # load .env
+PyYAML>=6.0              # config/voices.yaml, settings.yaml
+
+# Phase 1 — script-gen + audio stitching
+langgraph>=0.2.0            # agentic state machine: research <-> critique cycles
+langchain-anthropic>=0.3.0  # ChatAnthropic — needs adaptive-thinking fix (#36293), pin recent
+langchain-tavily>=0.1.0     # Tavily web-search tool for the research cycle
+pydantic>=2.0               # SubmitScript structured-output schema
+pydub>=0.25.1               # stitch audio lines (needs ffmpeg on PATH)
+
+# Phase 3 — packaging & publish (uncomment when you reach it)
+# google-api-python-client>=2.108.0
+# google-auth-oauthlib>=1.2.0
+# google-auth-httplib2>=0.2.0
+# Pillow>=10.0.0          # thumbnail / title-card
+
+# Phase 5 — eval baseline (uncomment when you reach it)
+# elevenlabs>=1.0.0

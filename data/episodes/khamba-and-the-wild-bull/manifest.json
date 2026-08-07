@@ -1,0 +1,26 @@
+[
+  {
+    "index": 1,
+    "character": "narrator",
+    "speaker": "ritu",
+    "english": "Long ago, by the great lake of Moirang, there lived a young man named Khamba and his elder sister Khamnu. Their father had once been a respected noble, but he died, and their mother died soon after. The two children were left with nothing. His elder sister Khamnu begged for food from door to door so that her younger brother Khamba could eat.",
+    "kannada": "ಬಹಳ ಹಿಂದೆ, ಮೊಯಿರಾಂಗ್-ನ ದೊಡ್ಡ ಕೆರೆಯ ಹತ್ತಿರ, ಖಂಬಾ ಅನ್ನೋ ಒಬ್ಬ ಯುವಕ ಮತ್ತು ಅವರ ಅಕ್ಕ ಖಮ್ನು ವಾಸಿಸುತ್ತಿದ್ದರು. ಅವರ ತಂದೆ ಒಮ್ಮೆ ಗೌರವಾನ್ವಿತ ಶ್ರೀಮಂತ ವ್ಯಕ್ತಿಯಾಗಿದ್ದರು, ಆದರೆ ಅವರು ತೀರಿಕೊಂಡರು. ಅವರ ತಾಯಿ ಕೂಡ ಬೇಗನೆ ತೀರಿಕೊಂಡರು. ಆ ಇಬ್ಬರು ಮಕ್ಕಳ ಹತ್ರ ಏನೂ ಇರಲಿಲ್ಲ. ಅವರ ಅಕ್ಕ ಖಮ್ನು, ಅವರ ತಮ್ಮ ಖಂಬ ತಿನ್ನೋ ಹಾಗೆ ಮನೆಯಿಂದ ಮನೆಗೆ ಹೋಗಿ ಊಟ ಕೇಳಿದ್ರು.",
+    "mp3": "data/episodes/khamba-and-the-wild-bull/0001_ritu.mp3"
+  },
+  {
+    "index": 2,
+    "character": "Khamnu",
+    "speaker": "kavitha",
+    "english": "Eat, my younger brother. You must grow strong. One day people will know who our father was.",
+    "kannada": "ತಿನ್ನಿ, ನನ್ನ ತಮ್ಮ. ನೀವು ಬಲಿಷ್ಠರಾಗಿ ಬೆಳೆಯಬೇಕು. ಒಂದು ದಿನ ಜನರಿಗೆ ನಮ್ಮ ತಂದೆ ಯಾರು ಅಂತ ಗೊತ್ತಾಗುತ್ತೆ.",
+    "mp3": "data/episodes/khamba-and-the-wild-bull/0002_kavitha.mp3"
+  },
+  {
+    "index": 3,
+    "character": "narrator",
+    "speaker": "ritu",
+    "english": "Khamba did grow strong. He could run faster than any man in Moirang, and he feared nothing. Moirang was ruled by King Chingkhuba. He had one daughter, the princess Thoibi.",
+    "kannada": "ಖಂಬಾ ಗಟ್ಟಿಮುಟ್ಟಾಗಿ ಬೆಳೆದರು. ಅವರು ಮೊಯಿರಾಂಗ್-ನಲ್ಲಿ ಯಾರಿಗಿಂತಲೂ ವೇಗವಾಗಿ ಓಡಬಲ್ಲರು, ಮತ್ತು ಅವರಿಗೆ ಯಾವುದೂ ಹೆದರಿಕೆ ಇರಲಿಲ್ಲ. ಮೊಯ್ರಾಂಗ್-ಅನ್ನು ಕಿಂಗ್ ಚಿಂಗ್ಖುಬಾ ಆಳ್ತಾ ಇದ್ರು. ಅವರಿಗೆ ಒಬ್ಬ ಮಗಳು ಇದ್ದಳು, ಅವಳ ಹೆಸರು ಥೋಯಿಬಿ.",
+    "mp3": "data/episodes/khamba-and-the-wild-bull/0003_ritu.mp3"
+  }
+]

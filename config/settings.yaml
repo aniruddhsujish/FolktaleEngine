@@ -1,0 +1,24 @@
+# Run settings (non-secret). Secrets live in .env.
+
+language: kn-IN       # Kannada (Sarvam target_language_code). Switch to hi-IN / ml-IN
+                      # if the Phase 0 naturalness gate disappoints — cast is config-driven.
+
+pacing:
+  pause_between_lines_ms: 500     # gap inserted between stitched lines (Phase 1/2)
+  pause_between_speakers_ms: 800  # longer gap on speaker change (Phase 2)
+
+synth:
+  endpoint: "https://api.sarvam.ai/text-to-speech"
+  model: "bulbul:v3"
+  max_chars_per_request: 2500     # Bulbul v3 hard cap — chunk per line
+  output_audio_codec: "mp3"
+  temperature: 0.8                # v3 expressiveness (0.01–2.0). Chosen by ear in Phase 0 sweep.
+  pace: 0.9                       # v3 speed (0.5–2.0). Chosen by ear (storyteller cadence).
+  translate_mode: classic-colloquial  # literary Kannada; modern/code-mixed transliterate English nouns
+  enable_preprocessing: true      # test whether this handles number normalization (10000 -> spoken)
+  # Fallback gotcha if preprocessing off: numbers >4 digits need commas (10,000 not 10000).
+
+channel:                          # YouTube metadata (Phase 3)
+  title_prefix: "Indian Folk Tales"
+  category_id: "27"               # 27 = Education
+  default_language: "kn"

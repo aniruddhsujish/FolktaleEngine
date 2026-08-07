@@ -1,0 +1,208 @@
+{
+  "title": "Khamba and the Wild Bull",
+  "logline": "A poor orphan must face a killer bull with his bare hands to win the princess he loves — and to survive the rival who set the trap.",
+  "characters": [
+    {
+      "name": "Khamba",
+      "gender": "male"
+    },
+    {
+      "name": "Khamnu",
+      "gender": "female"
+    },
+    {
+      "name": "Thoibi",
+      "gender": "female"
+    },
+    {
+      "name": "Nongban",
+      "gender": "male"
+    },
+    {
+      "name": "Chingkhuba",
+      "gender": "male"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "text": "Long ago, by the great lake of Moirang, there lived a young man named Khamba and his elder sister Khamnu."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Their father had once been a respected noble, but he died, and their mother died soon after. The two children were left with nothing."
+    },
+    {
+      "speaker": "narrator",
+      "text": "His elder sister Khamnu begged for food from door to door so that her younger brother Khamba could eat."
+    },
+    {
+      "speaker": "Khamnu",
+      "text": "Eat, my younger brother. You must grow strong. One day people will know who our father was."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Khamba did grow strong. He could run faster than any man in Moirang, and he feared nothing."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Moirang was ruled by King Chingkhuba. He had one daughter, the princess Thoibi."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Thoibi saw Khamba at work one day, and she loved him, though he was poor and she was a princess."
+    },
+    {
+      "speaker": "Thoibi",
+      "text": "I do not care that he owns nothing. His heart is honest. I will marry him and no one else."
+    },
+    {
+      "speaker": "narrator",
+      "text": "But another man wanted Thoibi. He was Nongban, a rich nobleman. He wanted her because whoever married her could one day rule Moirang."
+    },
+    {
+      "speaker": "Nongban",
+      "text": "The princess will be mine. But that orphan Khamba stands in my way. I must destroy him, and no one must blame me."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Nongban heard news that gave him an idea. A wild bull named Kao was loose near the lake. It had already killed several men, and no one dared go near it."
+    },
+    {
+      "speaker": "Nongban",
+      "text": "Let the orphan face the bull. The bull will kill him, and my hands will stay clean."
+    },
+    {
+      "speaker": "narrator",
+      "text": "So Nongban went to the palace and lied. He said the god Thangjing had spoken to him in a dream."
+    },
+    {
+      "speaker": "Nongban",
+      "text": "The god demands the wild bull Kao as an offering. And your servant Khamba has vowed to capture it alive, for the honor of Moirang."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Khamba had made no such vow. Nongban knew the bull would surely kill him."
+    },
+    {
+      "speaker": "Chingkhuba",
+      "text": "So the orphan boasts he can catch the bull Kao? Very well. Let him try before all the people."
+    },
+    {
+      "speaker": "Chingkhuba",
+      "text": "Hear my word. If Khamba takes the bull alive, I will give him my daughter Thoibi in marriage. If he fails, the matter ends with him."
+    },
+    {
+      "speaker": "narrator",
+      "text": "When Khamba heard the king's order, he understood the trap. He went home to his elder sister Khamnu with fear in his eyes."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "Elder sister, the king orders me to take the bull Kao alive. That animal has killed strong men. I think I am going to die."
+    },
+    {
+      "speaker": "Khamnu",
+      "text": "Listen to me, my younger brother. That bull Kao was once our father's own bull, before it broke loose and ran wild."
+    },
+    {
+      "speaker": "Khamnu",
+      "text": "Speak our father's name into its ear. It may remember you. But so many years have passed that I cannot promise it. In the end you may have only your own two hands."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "Then I will use them. If the animal will not know me, I will hold it by the horns until it tires. I will not run."
+    },
+    {
+      "speaker": "narrator",
+      "text": "On the day of the test, a great crowd gathered by the lake. The king, the princess Thoibi, and Nongban all watched."
+    },
+    {
+      "speaker": "Thoibi",
+      "text": "Stand firm, Khamba. Do not look away from it. I am watching you, and I am not afraid for you."
+    },
+    {
+      "speaker": "narrator",
+      "text": "The bull charged out, wild and huge. The crowd screamed and pulled back. But Khamba stood still."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "Kao! Do you know me? I am the son of your old master!"
+    },
+    {
+      "speaker": "narrator",
+      "text": "The bull did not slow. It came straight at him, horns low. It had forgotten. This was now only a beast that wanted him dead."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "Then come, and we will see who is stronger!"
+    },
+    {
+      "speaker": "narrator",
+      "text": "At the last moment Khamba did not step aside. He caught the two horns in his hands and dug his feet into the earth."
+    },
+    {
+      "speaker": "narrator",
+      "text": "The bull heaved and twisted. It dragged him back and forth. But Khamba did not let go."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "I will not fall! You will tire before I do!"
+    },
+    {
+      "speaker": "narrator",
+      "text": "Slowly the great animal weakened and its head sank. At last Khamba forced it down and looped the rope around its neck. The crowd stood in silence, then roared."
+    },
+    {
+      "speaker": "Thoibi",
+      "text": "He has done it! I told you all. My Khamba has done it!"
+    },
+    {
+      "speaker": "narrator",
+      "text": "But Nongban could not bear to lose. He ran forward and seized the rope from Khamba's hands."
+    },
+    {
+      "speaker": "Nongban",
+      "text": "It was I who caught this bull! The orphan is a liar. The princess and the reward belong to me!"
+    },
+    {
+      "speaker": "Chingkhuba",
+      "text": "Two men claim one deed. Then face the bull again, each of you, here before my eyes. The true captor will show no fear."
+    },
+    {
+      "speaker": "narrator",
+      "text": "The bull was loosed once more. It turned and lowered its horns at Nongban."
+    },
+    {
+      "speaker": "Nongban",
+      "text": "No! Keep it away from me! Somebody hold it — I cannot, I cannot!"
+    },
+    {
+      "speaker": "narrator",
+      "text": "Nongban dropped the rope and scrambled up a tree to save himself. The people laughed at him."
+    },
+    {
+      "speaker": "narrator",
+      "text": "Then Khamba walked out again, calm as before, and took hold of the bull a second time."
+    },
+    {
+      "speaker": "Khamba",
+      "text": "The truth needs no shouting. Everyone can see whose hand this bull obeys."
+    },
+    {
+      "speaker": "Chingkhuba",
+      "text": "I have seen enough. The orphan spoke the truth, and the nobleman lied. Khamba, you have won my daughter honestly."
+    },
+    {
+      "speaker": "Thoibi",
+      "text": "I waited for this day. Nothing will part us now."
+    },
+    {
+      "speaker": "narrator",
+      "text": "So Khamba, the poor orphan, married Thoibi, the princess of Moirang. And Nongban left in shame, beaten by the very courage he had tried to use as a weapon."
+    },
+    {
+      "speaker": "narrator",
+      "text": "The bards of Manipur still sing of Khamba and Thoibi, of the wild bull Kao, and of a love that no trap could break."
+    }
+  ]
+}

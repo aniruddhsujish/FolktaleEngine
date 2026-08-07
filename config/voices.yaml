@@ -1,0 +1,22 @@
+# Voice assignment. The narrator is one fixed voice (a consistent host across every
+# episode). Characters are assigned per-episode from gender pools, so each character
+# gets a gender-appropriate, distinct voice (script.py tags each character's gender;
+# cast.py does the assignment).
+#
+# Pools are PROVISIONAL — finalize by ear in Phase 0.
+# Speaker names must be lowercase and bulbul:v3-compatible (v2-only names 400).
+# Verified v3 roster (queried live, 38 voices):
+#   female: ritu priya neha pooja simran kavya ishita shreya roopa tanya
+#           shruti suhani kavitha rupali
+#   male:   aditya ashutosh rahul rohan amit dev ratan varun manan sumit kabir
+#           aayan shubh advait anand tarun sunny mani gokul vijay mohit rehan soham
+#   (the API's roster also lists 'niharika' but it 400s for kn-IN — probe first.)
+
+language: kn-IN
+
+narrator: ritu   # FINALIZED by ear (Phase 0): best timbre. temp 0.8 / pace 0.9.
+
+# Character pools — assigned in order to each distinct character of that gender.
+# Keep each pool >= the most same-gender characters any single episode needs.
+female_voices: [kavitha, shreya, priya, neha]
+male_voices:   [aditya, kabir, rohan, varun]

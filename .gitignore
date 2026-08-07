@@ -1,0 +1,18 @@
+# Secrets & credentials — NEVER commit
+.env
+client_secrets.json
+youtube_credentials.json
+token.json
+*.pickle
+
+# Generated artifacts
+data/outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
