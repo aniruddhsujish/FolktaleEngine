@@ -1,23 +1,27 @@
 # Folk-Tale Engine
 
 A from-scratch pipeline that turns public-domain Indian folk tales into multi-voice
-vernacular audio episodes (Kannada), auto-published to YouTube, with a quality eval
-layer comparing **Sarvam Bulbul v3** against an ElevenLabs baseline.
+vernacular audio episodes (Malayalam today; the target language is config-driven),
+auto-published to YouTube, with a quality eval layer comparing **Sarvam Bulbul v3**
+against an ElevenLabs baseline.
 
-It is mostly a **pipeline** — a plain function chain (`source → script → cast → synth →
-assemble → package → publish`). The deterministic stages stay a function chain; the one
-stage with genuinely open-ended reasoning — **script** — is an agentic research+refine loop
-(Claude Opus + a Tavily search tool). Right tool per stage, described honestly.
+It is mostly a **pipeline** — a plain function chain (`source → script → cast → translate
+→ refine → synth → assemble → package → publish`). The deterministic stages stay a function
+chain; the one stage with genuinely open-ended reasoning — **script** — is an agentic
+research+refine loop (Claude Opus + a Tavily search tool). Right tool per stage, described honestly.
 
 ## Pipeline
 1. **source** — pick a public-domain tale
-2. **script** — Claude Opus retells it as a structured multi-character script
-3. **cast** — map roles → fixed Bulbul voices
-4. **synth** — Bulbul v3 (REST) generates audio per line (≤2,500 chars/request)
-5. **assemble** — stitch lines with pacing/pauses (ffmpeg/pydub)
-6. **package** — title-card video + thumbnail + metadata
-7. **publish** — YouTube Data API upload (toggleable)
-8. **eval** — Bulbul vs ElevenLabs: naturalness, pronunciation, latency, cost
+2. **script** — Claude Opus retells it as a structured multi-character script (English)
+3. **cast** — map each character → a fixed, gender-matched Bulbul voice
+4. **translate** — Sarvam Mayura translates each speaker-run to the target language (`classic-colloquial`)
+5. **refine** — one whole-episode Claude Opus pass fixes discourse errors Mayura can't see
+   (T-V/honorific register, cross-segment pronoun/kinship, name spelling)
+6. **synth** — Bulbul v3 (REST) generates audio per segment (≤2,500 chars/request)
+7. **assemble** — stitch segments with pacing/pauses (ffmpeg/pydub)
+8. **package** — title-card video + thumbnail + metadata
+9. **publish** — YouTube Data API upload (toggleable)
+10. **eval** — Bulbul vs ElevenLabs, and Opus vs Sarvam refine: naturalness, pronunciation, latency, cost
 
 ## Decisions log
 *Every "why" lives here — this is the interview defense.*
@@ -39,9 +43,15 @@ stage with genuinely open-ended reasoning — **script** — is an agentic resea
   local-hero folklore — dramatic, multi-character material that actually showcases Bulbul's
   multi-voice + emotion range (Phase 2). Public-domain *tradition*, retold in our own words (not
   a copyrighted retelling); told respectfully (religious/regional sensitivity on a live channel).
-- **Kannada as the target language.** Strong Sarvam-region story and a language we can
-  rate by ear. Cast is config-driven (`config/voices.yaml`), so switching to Hindi/
-  Malayalam is a one-line change if the naturalness gate disappoints.
+- **Target language is config-driven (Malayalam today).** One key in `config/settings.yaml`
+  drives Mayura, the refine pass, and Bulbul; the whole pass is language-agnostic, so switching
+  to Kannada/Hindi is a one-line change. Malayalam is the current lane; we rate output by ear.
+- **Opus proofreads the translation; Sarvam-105B is the eval baseline.** Mayura translates one
+  speaker-run at a time, so it can't see the addressee or the whole story — leaving T-V/honorific,
+  cross-segment pronoun/kinship, and name-spelling errors. A single whole-episode Opus pass repairs
+  *only* those classes (it never re-translates; Mayura's register is the product). Sarvam-105B does
+  the same job well, but its starter-tier 4,096-token output cap forces chunking, which sacrifices the
+  single-context consistency the fix depends on — so it's kept as the eval baseline Opus is measured against.
 - **REST, not streaming.** Episodes are pre-rendered, so there's no latency benefit to
   streaming synthesis — REST is simpler and sufficient.
 - **Chunk per line, ≤2,500 chars.** Bulbul v3 caps input at 2,500 chars/request; lines
@@ -68,5 +78,9 @@ cp .env.example .env   # then fill in keys
 ```
 
 ## Status
-**Phase 0 — setup & quality gate.** Scaffold done. Next: confirm Bulbul v3 endpoint +
-speakers from live docs, add Sarvam key, generate one Kannada line and judge by ear.
+**Generation half works end-to-end:** `script → cast → translate → refine → synth` produce a
+full multi-voice Malayalam episode (mp3s + manifest under `data/episodes/<slug>/`).
+Run it with `.venv/bin/python src/synth.py` (append a number to limit lines for a cheap test).
+
+**Not built yet:** `assemble.py` (stitch to one episode), `package.py`, `publish.py`,
+`pipeline.py`/`run_daily.py` (orchestration), and the entire `eval/` layer (the stated differentiator).

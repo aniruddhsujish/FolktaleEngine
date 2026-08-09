@@ -121,9 +121,20 @@ REVISE followed by 2-4 specific, actionable notes."""
 
 def generate_script(
     brief: str = "Pick any vivid Indian folk tale or regional myth.",
+    state: str | None = None,
 ) -> dict:
-    """Run the LangGraph agent and return the structured script dict."""
+    """Run the LangGraph agent and return the structured script dict.
+
+    `state` (optional): bias the agent toward a tale rooted in that Indian state's own
+    tradition (e.g. "Kerala", "Manipur"). None = no regional bias (pick anything)."""
     n_male, n_female = _voice_budget()
+
+    if state:
+        brief = (
+            f"{brief} The tale MUST originate from the Indian state of {state}: choose "
+            f"from {state}'s own regional mythology, epics, or local-hero folklore, and "
+            f"confirm the regional origin while researching."
+        )
     llm = ChatAnthropic(model=MODEL, max_tokens=16000, thinking={"type": "adaptive"})
     tavily = TavilySearch(max_results=SEARCH_RESULTS)
     agent_llm = llm.bind_tools([tavily, SubmitScript])
@@ -206,7 +217,15 @@ def save_script(script: dict, out_dir: str = "data/scripts") -> str:
 
 
 if __name__ == "__main__":
-    script = generate_script()
+    import sys
+
+    # Optional: `python src/script.py --state Kerala` biases the tale toward that state.
+    state = None
+    if "--state" in sys.argv:
+        i = sys.argv.index("--state")
+        state = sys.argv[i + 1] if i + 1 < len(sys.argv) else None
+
+    script = generate_script(state=state)
     path = save_script(script)
     print(f"{script['title']} - {script['logline']}\n")
     for line in script["lines"]:

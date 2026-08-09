@@ -10,6 +10,7 @@ import yaml
 from dotenv import load_dotenv
 from translate import translate_line
 from pathlib import Path
+from refine import refine_script
 
 from cast import cast_script, load_script
 
@@ -28,7 +29,12 @@ def _settings(path: str = SETTINGS_PATH) -> dict:
 
 
 def synth_line(
-    text: str, speaker: str, out_path: str, temperature: float = 0.6, pace: float = 1.0
+    text: str,
+    speaker: str,
+    out_path: str,
+    target_language_code: str = "kn-IN",
+    temperature: float = 0.6,
+    pace: float = 1.0,
 ) -> str:
     """Send one line to Bulbul v3, decode the base64 audio, write mp3, return path."""
     api_key = os.environ["SARVAM_API_KEY"]  # raises if missing
@@ -38,7 +44,7 @@ def synth_line(
         headers={"api-subscription-key": api_key},
         json={
             "text": text,
-            "target_language_code": "kn-IN",  # Kannada
+            "target_language_code": target_language_code,  # from config, not hardcoded
             "model": "bulbul:v3",
             "speaker": speaker,
             "output_audio_codec": "mp3",
@@ -99,18 +105,38 @@ def synth_script(
     ep_dir = Path(out_root) / slug
     ep_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest = []
-
+    # Phase A: translate every segment (raw Mayura output, per-segment, no context).
     for i, seg in enumerate(segments, start=1):
-        kn = translate_line(
+        seg["translation_raw"] = translate_line(
             seg["text"],
             target_language_code=lang,
             mode=mode,
             speaker_gender=seg["gender"],
         )
+        print(f"  translated {i:04d}/{len(segments)}")
+
+    # Phase B: whole-episode consistency proofread. Fixes T-V/register, pronoun+kinship
+    # consistency, and name spelling that per-segment Mayura can't see.
+    if cfg["synth"].get("refine_translation"):
+        print("  refining...")
+        refine_script(segments, language_code=lang)
+    else:
+        for seg in segments:
+            seg["translation"] = seg["translation_raw"]
+
+    # Phase C: synthesize every segment from the (possibly repaired) translation.
+    manifest = []
+
+    for i, seg in enumerate(segments, start=1):
+        translated = seg["translation"]
         mp3 = ep_dir / f"{i:04d}_{seg['speaker']}.mp3"
         synth_line(
-            kn, speaker=seg["speaker"], out_path=str(mp3), temperature=temp, pace=pace
+            translated,
+            speaker=seg["speaker"],
+            out_path=str(mp3),
+            target_language_code=lang,
+            temperature=temp,
+            pace=pace,
         )
         manifest.append(
             {
@@ -118,11 +144,12 @@ def synth_script(
                 "character": seg["character"],
                 "speaker": seg["speaker"],
                 "english": seg["text"],
-                "kannada": kn,
+                "translation_raw": seg["translation_raw"],
+                "translation": translated,
                 "mp3": str(mp3),
             }
         )
-        print(f"  {i:04d} {seg['speaker']:>10} | {kn[:48]}")
+        print(f"  {i:04d} {seg['speaker']:>10} | {translated[:48]}")
 
     (ep_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"

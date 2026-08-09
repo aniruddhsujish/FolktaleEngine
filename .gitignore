@@ -5,14 +5,23 @@ youtube_credentials.json
 token.json
 *.pickle
 
-# Generated artifacts
+# Generated artifacts (regenerate with the pipeline)
 data/outputs/
+data/episodes/
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editors
+.idea/
+.vscode/
 
 # OS
 .DS_Store
